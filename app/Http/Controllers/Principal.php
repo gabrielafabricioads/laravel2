@@ -7,10 +7,28 @@ use Illuminate\Http\Request;
 class Principal extends Controller
 {
     function principal(){
-        echo 'Página Principal';
+        return view('pagina-principal');
     }
-
-    
+        function sobre() 
+        {
+         return view ('sobre');
+        }
+        function contato()
+        {
+         return view ('contato');
+        }
+        function desenvolvimentoSistemas()
+        {
+         return view ('desenvolvimento-sistemas');
+        }
+        function meioAmbiente()
+        {
+         return view ('meio-ambiente');
+        }
+        function adminitracao()
+        {
+         return view ('administracao');
+        }
 }
 
 
