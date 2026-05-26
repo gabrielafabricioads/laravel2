@@ -20,4 +20,17 @@ Route::prefix('/curso')->group(function(){
     Route::post('/add', [App\Http\Controllers\CursoController::class, 'add'])->name('curso.add');
 });
 
+Route::prefix('/aluno')->group(function(){
+    Route::get('/index', [App\Http\Controllers\AlunoController::class, 'index'])->name('aluno.index');
+    Route::post('/add', [App\Http\Controllers\AlunoController::class, 'add'])->name('aluno.add');
+}); 
 
+Route::prefix('/professor')->group(function(){
+    Route::get('/index', [App\Http\Controllers\AlunoController::class, 'index'])->name('professor.index');
+    Route::post('/add', [App\Http\Controllers\AlunoController::class, 'add'])->name('professor.add');
+}); 
+
+Route::prefix('/componente')->group(function(){
+    Route::get('/index', [App\Http\Controllers\ComponenteController::class, 'index'])->name('componente.index');
+    Route::post('/add', [App\Http\Controllers\ComponenteController::class, 'add'])->name('componente.add');
+}); 
