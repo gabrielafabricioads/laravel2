@@ -2,25 +2,25 @@
     <form action="{{ route('administrador.add') }}" method="post">
         @csrf
         <label for="nome">Nome</label>
-        <input type="text" name="nome" id="nome">
+        <input type="text" name="nome" id="nome" value="{{ old('nome') }}">
 
         <label for="email">Email</label>
-        <input type="email" name="email" id="email">
+        <input type="email" name="email" id="email" value="{{ old('email') }}">
 
         <label for="telefone">Telefone</label>
-        <input type="text" name="telefone" id="telefone">
+        <input type="text" name="telefone" id="telefone" value="{{ old('telefone') }}">
 
         <label for="cpf">Cpf</label>
-        <input type="text" name="cpf" id="cpf">
+        <input type="text" name="cpf" id="cpf" value="{{ old('cpf') }}">
 
         <label for="usuario">Usuario</label>
-        <input type="text" name="usuario" id="usuario">
+        <input type="text" name="usuario" id="usuario" value="{{ old('usuario') }}">
 
         <label for="senha">Senha</label>
-        <input type="password" name="senha" id="senha">
+        <input type="password" name="senha" id="senha" value="{{ old('senha') }}">
 
         <label for="status">Status</label>
-        <input type="password" name="status" id="status">
+        <input type="password" name="status" id="status" value="{{ old('status') }}">
 
         <button type="submit">Salvar</button>
 
@@ -28,11 +28,40 @@
             <h1>{{ $success }}</h1>
         @endisset
 
-    </form>
-    @isset($administradores)
-            @foreach($administradores as $administrador)
-                <h3>{{ $administrador->nome }}</h3>
-            @endforeach
-    @endisset
-    
+        @if($errors->any())
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
+        </form>
+
+        <table border="1">
+        <tr>
+            <td>Nome do Administrador</td>
+            <td colspan="2">Ações</td>
+        </tr>
+        @isset($administradores)
+                @foreach($administradores as $administrador)
+                    <tr>
+                        <td>
+                            <h3>{{ $administrador->nome }}</h3>
+                        </td>
+                        <td>
+                        <form action="{{ route('administrador.remove', ['id' => $administrador->id]) }}" method="GET">
+                                <button type="submit">Remover</button>
+                            </form>
+                        </td>
+
+                        <td>
+                        <form action="{{ route('administrador.atualizar', ['id' => $administrador->id]) }}" method="GET">
+                                <button type="submit">Atualizar</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+        @endisset
+    </table>
 </div>
+
