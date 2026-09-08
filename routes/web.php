@@ -17,4 +17,7 @@ Route::get('/', [App\Http\Controllers\Principal::class, 'principal']);
 
 
 
+Route::get('/produtos/{id}/{nome}', [App\Http\Controllers\ProdutoController::class, 'index']);
+//qual é o tipo de verbo http que vc usa no 
+
 
